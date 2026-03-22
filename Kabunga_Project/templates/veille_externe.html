@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veille Externe - UAC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        body { background-color: #f0f2f5; }
+        .sidebar { background: #004a99; color: white; min-height: 100vh; padding: 20px; position: fixed; width: 250px; }
+        .main-content { margin-left: 260px; padding: 20px; }
+        .card { border-radius: 12px; border: none; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 20px; }
+        .news-card { border-left: 5px solid #004a99; transition: 0.3s; }
+        .news-card:hover { transform: translateX(10px); }
+    </style>
+</head>
+<body>
+    <div class="sidebar d-none d-md-block">
+        <h3 class="fw-bold mb-4">U.A.C Veille</h3>
+        <ul class="nav flex-column">
+            <li class="nav-item mb-2">
+                <a class="nav-link text-white" href="{{ url_for('dashboard') }}"><i class="bi bi-speedometer2 me-2"></i> Tableau de bord</a>
+            </li>
+            <li class="nav-item mb-2">
+                <a class="nav-link text-white" href="{{ url_for('analyse_interne') }}"><i class="bi bi-graph-up me-2"></i> Analyses Internes</a>
+            </li>
+            <li class="nav-item mb-2">
+                <a class="nav-link text-white active" href="{{ url_for('veille_externe') }}"><i class="bi bi-newspaper me-2"></i> Veille Externe</a>
+            </li>
+            <li class="nav-item mb-2">
+                <a class="nav-link text-white" href="{{ url_for('parametres') }}"><i class="bi bi-gear me-2"></i> Paramètres</a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>Veille Stratégique Externe</h2>
+            <button class="btn btn-primary" onclick="location.reload()"><i class="bi bi-arrow-clockwise me-2"></i> Rafraîchir les sources</button>
+        </div>
+
+        <div class="row">
+            {% for news in external_news %}
+            <div class="col-md-12 mb-3">
+                <div class="card news-card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <h5 class="card-title"><a href="{{ news.link }}" target="_blank" class="text-decoration-none">{{ news.title }}</a></h5>
+                            <span class="badge bg-info text-dark">{{ news.source }}</span>
+                        </div>
+                        <h6 class="card-subtitle mb-2 text-muted">{{ news.date }}</h6>
+                        <p class="card-text">{{ news.summary }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

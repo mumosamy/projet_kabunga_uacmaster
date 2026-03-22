@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Veille Stratégique UAC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { background-color: #f0f2f5; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .sidebar { background: #004a99; color: white; min-height: 100vh; padding: 20px; position: fixed; width: 250px; }
+        .main-content { margin-left: 260px; padding: 20px; }
+        .card { border-radius: 12px; border: none; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 20px; }
+        .card-header { background: white; border-bottom: 1px solid #eee; font-weight: bold; }
+        .news-item { border-left: 4px solid #004a99; margin-bottom: 15px; padding-left: 15px; }
+        .news-item a { text-decoration: none; color: #333; font-weight: 600; }
+        .news-item a:hover { color: #004a99; }
+    </style>
+</head>
+<body>
+    <div class="sidebar d-none d-md-block">
+        <h3 class="fw-bold mb-4">U.A.C Veille</h3>
+        <ul class="nav flex-column">
+            <li class="nav-item mb-2">
+                <a class="nav-link text-white active" href="{{ url_for('dashboard') }}"><i class="bi bi-speedometer2 me-2"></i> Tableau de bord</a>
+            </li>
+            <li class="nav-item mb-2">
+                <a class="nav-link text-white" href="{{ url_for('analyse_interne') }}"><i class="bi bi-graph-up me-2"></i> Analyses Internes</a>
+            </li>
+            <li class="nav-item mb-2">
+                <a class="nav-link text-white" href="{{ url_for('veille_externe') }}"><i class="bi bi-newspaper me-2"></i> Veille Externe</a>
+            </li>
+            <li class="nav-item mb-2">
+                <a class="nav-link text-white" href="{{ url_for('parametres') }}"><i class="bi bi-gear me-2"></i> Paramètres</a>
+            </li>
+            <li class="nav-item mt-5">
+                <a class="nav-link text-warning" href="/logout"><i class="bi bi-box-arrow-right me-2"></i> Déconnexion</a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>Vision Stratégique : Université de l'Assomption au Congo</h2>
+            <div class="text-end">
+                <span class="badge bg-white text-dark p-2 shadow-sm">Utilisateur : {{ username }}</span>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-4">
+                <div class="card h-100">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span><i class="bi bi-rss me-2"></i> Veille ESU RDC (Live)</span>
+                        <button class="btn btn-sm btn-outline-primary" onclick="location.reload()"><i class="bi bi-arrow-clockwise"></i></button>
+                    </div>
+                    <div class="card-body" id="news-container">
+                        {% for news in external_news %}
+                        <div class="news-item">
+                            <small class="text-muted">{{ news.date }} | {{ news.source }}</small><br>
+                            <a href="{{ news.link }}" target="_blank">{{ news.title }}</a>
+                            <p class="small text-muted mb-0">{{ news.summary[:100] }}...</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-8">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">Diversité : Répartition par Sexe</div>
+                            <div class="card-body">
+                                <canvas id="sexeChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">Performance : Mentions</div>
+                            <div class="card-body">
+                                <canvas id="perfChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-header">Origine des Étudiants</div>
+                            <div class="card-body">
+                                <canvas id="provChart" height="100"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card bg-primary text-white">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="bi bi-lightbulb me-2"></i> Recommandation Stratégique</h5>
+                        <p class="card-text" id="strat-reco">Chargement de l'analyse...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ctxSexe = document.getElementById('sexeChart').getContext('2d');
+        new Chart(ctxSexe, {
+            type: 'doughnut',
+            data: {
+                labels: {{ sexe_labels|tojson }},
+                datasets: [{
+                    data: {{ sexe_data|tojson }},
+                    backgroundColor: ['#004a99', '#ff6b6b', '#ffd93d'],
+                }]
+            }
+        });
+
+        const ctxPerf = document.getElementById('perfChart').getContext('2d');
+        new Chart(ctxPerf, {
+            type: 'polarArea',
+            data: {
+                labels: {{ perf_labels|tojson }},
+                datasets: [{
+                    data: {{ perf_data|tojson }},
+                    backgroundColor: ['#4bc0c0', '#36a2eb', '#ffce56', '#ff9f40'],
+                }]
+            }
+        });
+
+        const ctxProv = document.getElementById('provChart').getContext('2d');
+        new Chart(ctxProv, {
+            type: 'bar',
+            data: {
+                labels: {{ prov_labels|tojson }},
+                datasets: [{
+                    label: 'Étudiants',
+                    data: {{ prov_data|tojson }},
+                    backgroundColor: '#004a99',
+                }]
+            }
+        });
+
+        window.onload = function() {
+            const labels = {{ prov_labels|tojson }};
+            const data = {{ prov_data|tojson }};
+            let reco = "Base d'étudiants saine.";
+            if(labels.includes("NORD-KIVU") && data[labels.indexOf("NORD-KIVU")] > data.reduce((a, b) => a + b, 0) * 0.5) {
+                reco = "<strong>Alerte de concentration :</strong> Forte dépendance au Nord-Kivu.";
+            }
+            document.getElementById('strat-reco').innerHTML = reco;
+        };
+    </script>
+</body>
+</html>

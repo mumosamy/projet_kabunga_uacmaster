@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paramètres - UAC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        body { background-color: #f0f2f5; }
+        .sidebar { background: #004a99; color: white; min-height: 100vh; padding: 20px; position: fixed; width: 250px; }
+        .main-content { margin-left: 260px; padding: 20px; }
+        .card { border-radius: 12px; border: none; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <div class="sidebar d-none d-md-block">
+        <h3 class="fw-bold mb-4">U.A.C Veille</h3>
+        <ul class="nav flex-column">
+            <li class="nav-item mb-2">
+                <a class="nav-link text-white" href="{{ url_for('dashboard') }}"><i class="bi bi-speedometer2 me-2"></i> Tableau de bord</a>
+            </li>
+            <li class="nav-item mb-2">
+                <a class="nav-link text-white" href="{{ url_for('analyse_interne') }}"><i class="bi bi-graph-up me-2"></i> Analyses Internes</a>
+            </li>
+            <li class="nav-item mb-2">
+                <a class="nav-link text-white" href="{{ url_for('veille_externe') }}"><i class="bi bi-newspaper me-2"></i> Veille Externe</a>
+            </li>
+            <li class="nav-item mb-2">
+                <a class="nav-link text-white active" href="{{ url_for('parametres') }}"><i class="bi bi-gear me-2"></i> Paramètres</a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <h2>Paramètres du Système</h2>
+        <div class="card">
+            <div class="card-body">
+                <h5>Configuration des sources de veille</h5>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Radio Okapi
+                        <span class="badge bg-success rounded-pill">Actif</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Radio Moto Butembo Beni
+                        <span class="badge bg-success rounded-pill">Actif</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        UNESCO Education
+                        <span class="badge bg-success rounded-pill">Actif</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Erasmus+ News
+                        <span class="badge bg-success rounded-pill">Actif</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        UN.cd Education 
+                        <span class="badge bg-success rounded-pill">Actif</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
